@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101917"><title>REVAMP · DisasterIQ</title><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css"><link rel="icon" href="/icon.svg"></head>
 <body>
-<header><b><img width="30" src="icon.svg" alt="">REVAMP</b><nav><button class="on" data-tab="desk">Assessment</button><button data-tab="inspection">Inspections</button><button data-tab="lab">Research</button><button data-tab="earth">Satellite</button><button data-tab="audit">Audit</button></nav><small>● &nbsp; LOCAL WORKSTATION</small></header>
+<header><b><img width="30" src="icon.svg" alt="">REVAMP</b><nav><button class="on" data-tab="desk">1. Analyze</button><button data-tab="inspection">2. Review buildings</button><button data-tab="lab">Research (advanced)</button><button data-tab="earth">Satellite</button><button data-tab="audit">Audit</button></nav><small>● &nbsp; LOCAL WORKSTATION</small></header>
 <main>
 <section id="desk">
-<div class="lead"><div><small>DISASTER IQ &nbsp; / &nbsp; IMAGE PAIR ANALYSIS</small><h1>Damage assessment</h1></div><div class="tabs"><a href="/api/evidence.pdf">Evidence PDF ↓</a><button onclick="print()" class="export">Print view</button></div></div>
+<div class="lead"><div><small>DISASTER IQ &nbsp; / &nbsp; IMAGE PAIR ANALYSIS</small><h1>Understand disaster damage</h1><p>Choose an image pair, compare before and after, then review the suggested inspection priorities.</p></div><div class="tabs"><a href="/api/evidence.pdf">Evidence PDF ↓</a><button onclick="print()" class="export">Print view</button></div></div>
 <form id="run" class="bar"><label>Source<select id="source"><option value="demo">xBD archive</option><option value="local">Satellite upload</option><option value="drone">Drone orthomosaics</option></select></label>
 <label id="pairLabel">Image pair<select id="tile"></select></label>
-<label>Model<select id="mode"><option value="transfer">ResNet-34 · transfer</option><option value="balanced">Attention + focal Dice</option><option value="attention">Siamese attention</option><option value="siamese">Siamese U-Net</option><option value="post">Post-only U-Net</option></select></label>
+<label title="Optional model selection">AI model<select id="mode"><option value="transfer">ResNet-34 · transfer</option><option value="balanced">Attention + focal Dice</option><option value="attention">Siamese attention</option><option value="siamese">Siamese U-Net</option><option value="post">Post-only U-Net</option></select></label>
 <button class="primary" id="go">Analyze pair &nbsp; →</button>
 <div hidden id="files"><p>Upload matching square, north-up, georeferenced-to-each-other RGB images. Orthomosaics only for drone data. Up to 12 MB / 12 MP per image. Uploads use the fold trained on Mexico.</p><label>Before<input type="file" id="pre" accept="image/png,image/jpeg,image/webp"></label><label>After<input type="file" id="post" accept="image/png,image/jpeg,image/webp"></label></div></form>
 <p id="status" role="status"></p>
-<div id="workspace" hidden>
+<div id="workspace" hidden><div id="visualSummary" class="card"></div>
 <div class="columns"><article>
 <div class="tabs" id="layers"><button data-layer="compare" class="on">Compare</button><button data-layer="mask">Damage</button><button data-layer="entropy">Uncertainty</button><button data-layer="cam">Grad-CAM</button><button data-layer="grid">3D zones</button></div>
 <div class="map"><img id="after" alt="After"><img id="before" alt="Before"><img id="overlay" hidden alt="Analysis"><div id="separator"></div><div id="tags"><span>BEFORE</span><span>AFTER</span></div><input id="slider" type="range" aria-label="Compare imagery" value="48"><div id="grid" hidden></div><i id="marker" hidden></i></div>
@@ -31,7 +31,7 @@
 <label>Inspection cutoff<select id="icut"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option></select></label>
 <a id="ipdf" class="primary">Download PDF ↓</a><a id="icsv">Building CSV ↓</a></div>
 <p role="status" id="imsg"></p><div id="ibody" hidden>
-<div id="ikpi"></div><div class="plots">
+<div id="ikpi"></div><div id="inspectionVisual" class="card"></div><div class="plots">
 <article><small>01 &nbsp; / &nbsp; SEVERE CASES FOUND</small><h2>Method comparison</h2><p>Choose a bar to change the ranking method.</p><div id="bars"></div></article>
 <article><small>02 &nbsp; / &nbsp; INSPECTION COVERAGE</small><h2>Recall by cutoff</h2><p>Selected method in green, original heuristic in orange.</p><div id="recall"></div></article></div>
 <div class="card"><small>03 &nbsp; / &nbsp; GEOGRAPHIC ALLOCATION</small><h2>Where the selections fall</h2><div id="itiles"></div><p id="ikm"></p></div>
@@ -50,4 +50,4 @@
 <form id="gibs" class="bar"><label>Latitude<input type="number" id="lat" value="34.8" min="-88" max="88" step="any" required></label><label>Longitude<input type="number" id="lon" value="-92.35" min="-178" max="178" step="any" required></label><label>UTC date<input id="day" type="date" required></label><button class="primary">Fetch imagery ↗</button></form><p id="satmsg"></p><img id="sat" hidden alt="NASA GIBS regional imagery"></section>
 <section id="audit" hidden><small>LOCAL HASH CHAIN</small><h1>Analysis receipts</h1><p>Linked SHA-256 receipts record the model, source type and output digest. Uploaded images are not saved. This local chain cannot detect replacement of the entire log or removal of its tail. Save an independent copy for comparison.</p><div id="log"></div><a href="/export/audit.jsonl">Export receipts ↓</a></section>
 <footer>REVAMP &nbsp; / &nbsp; DisasterIQ · xBD research pilot &nbsp; · &nbsp; Human verification required. Never use for dispatch or evacuation decisions.</footer>
-</main><script src="app.js"></script><script src="inspection.js"></script></body></html>
+</main><script src="app.js"></script><script src="inspection.js"></script><script src="visual.js"></script><link rel="stylesheet" href="visual.css"></body></html>
