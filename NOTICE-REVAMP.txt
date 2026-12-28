@@ -1,0 +1,8 @@
+REVAMP is a standalone research adaptation of DisasterIQ by Team DarkNem.
+Upstream https://github.com/DarkNem4377/DisasterIQ (main)
+Retained files in backend/ are upstream configuration, schemas, services and tests.
+The separate server, web client, experiments and trained checkpoints were added for this adaptation. Original NOTICE and Apache 2.0 LICENSE are preserved.
+The new source is distributed under Apache 2.0. The original NOTICE describes the upstream distribution. This package includes ten xBD sample pairs from its data/demo directory, annotations and target masks, along with derived metrics, model outputs and screenshots for noncommercial research. Credit Gupta et al., xBD: A Dataset for Assessing Building Damage from Satellite Imagery, https://arxiv.org/abs/1911.09296 and the xView2 dataset contributors. Observe original imagery rights and CC BY-NC-SA 4.0 terms as described upstream, https://creativecommons.org/licenses/by-nc-sa/4.0/ . Derived data are shared on those same terms.
+ResNet-34 transfer checkpoints contain a frozen ImageNet encoder from torchvision ResNet34_Weights.DEFAULT (resnet34-b627a593.pth). Third-party model and dataset terms continue to apply. NASA EOSDIS GIBS serves the optional Terra MODIS regional layer. No live NASA scenes are bundled.
+
+The additional frozen DINOv2 ViT-S/14 feature extractor uses the Apache 2.0 timm checkpoint vit_small_patch14_dinov2.lvd142m from https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m . Credit Meta AI and timm contributors. See DINO_MODEL.md for model card and references. The checkpoint is unmodified. Oquab et al., DINOv2: Learning Robust Visual Features without Supervision, arXiv:2304.07193.
